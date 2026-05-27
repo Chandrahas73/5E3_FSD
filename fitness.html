@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitZone X - Ultimate Fitness Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #060816, #12052f, #1f093d);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    body::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ff0080, #7928ca);
+      border-radius: 20px;
+    }
+
+    .bg-animation {
+      position: fixed;
+      width: 100%;
+      height: 100vh;
+      z-index: -2;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+    }
+
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: float 10s infinite alternate ease-in-out;
+    }
+
+    .circle1 {
+      width: 400px;
+      height: 400px;
+      background: #ff4fd8;
+      top: -100px;
+      left: -100px;
+    }
+
+    .circle2 {
+      width: 300px;
+      height: 300px;
+      background: #00ffd5;
+      right: -80px;
+      top: 150px;
+      animation-delay: 2s;
+    }
+
+    .circle3 {
+      width: 350px;
+      height: 350px;
+      background: #7b61ff;
+      bottom: -100px;
+      left: 30%;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px) translateX(0px) scale(1);
+      }
+      100% {
+        transform: translateY(50px) translateX(40px) scale(1.2);
+      }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(15px);
+      background: rgba(255,255,255,0.05);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      animation: slideDown 1s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff0080, #7928ca, #00f2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      position: relative;
+      transition: 0.4s;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff0080, #00f2fe);
+      transition: 0.4s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 120px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-text {
+      animation: fadeInLeft 1.5s ease;
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-80px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero-text h1 {
+      font-size: 5.8rem;
+      text-shadow: 0 0 30px rgba(255,255,255,0.15);
+      font-size: 5rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #ff4fd8, #00ffd5, #7b61ff, #ffcc00);
+      background-size: 300% 300%;
+      animation: gradientFlow 6s ease infinite;
+      background: linear-gradient(90deg, #ff0080, #00f2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      color: #ccc;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 35px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .primary {
+      background: linear-gradient(90deg, #ff0080, #7928ca);
+      color: white;
+      box-shadow: 0 10px 30px rgba(255,0,128,0.4);
+    }
+
+    .secondary {
+      background: transparent;
+      border: 2px solid #00f2fe;
+      color: #00f2fe;
+    }
+
+    .btn:hover {
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      animation: zoomIn 1.5s ease;
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 30px;
+      animation: pulse 4s infinite ease-in-out;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .floating-card {
+      position: absolute;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 20px;
+      animation: floatCard 5s infinite alternate ease-in-out;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .card1 {
+      top: 10%;
+      left: -5%;
+    }
+
+    .card2 {
+      bottom: 10%;
+      right: -5%;
+      animation-delay: 2s;
+    }
+
+    @keyframes floatCard {
+      from {
+        transform: translateY(0px);
+      }
+      to {
+        transform: translateY(25px);
+      }
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
+      color: #bdbdbd;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 40px 30px;
+      border-radius: 30px;
+      transition: 0.5s;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      top: -100%;
+      left: -100%;
+      transform: rotate(45deg);
+      transition: 0.7s;
+    }
+
+    .service-card:hover::before {
+      top: 100%;
+      left: 100%;
+    }
+
+    .service-card:hover {
+      transform: translateY(-15px) scale(1.03);
+      border-color: #00f2fe;
+      box-shadow: 0 15px 40px rgba(0,242,254,0.25);
+    }
+
+    .service-card h3 {
+      margin: 20px 0;
+      font-size: 1.5rem;
+    }
+
+    .service-card p {
+      color: #d0d0d0;
+      line-height: 1.7;
+    }
+
+    .icon {
+      font-size: 3rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 80px;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 40px;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      transition: 0.4s;
+    }
+
+    .stat-box:hover {
+      transform: scale(1.08);
+    }
+
+    .stat-box h3 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #ff0080, #00f2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .price-card {
+      background: rgba(255,255,255,0.06);
+      padding: 50px 30px;
+      border-radius: 30px;
+      text-align: center;
+      transition: 0.5s;
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 50px rgba(255,0,128,0.25);
+    }
+
+    .popular {
+      border: 2px solid #ff0080;
+      transform: scale(1.05);
+    }
+
+    .price-card h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .price {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, #ff0080, #00f2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .price-card ul li {
+      margin: 15px 0;
+      color: #ddd;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact form {
+      max-width: 700px;
+      margin: auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    input,
+    textarea {
+      padding: 18px;
+      border-radius: 15px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      font-size: 1rem;
+      backdrop-filter: blur(10px);
+    }
+
+    textarea {
+      min-height: 180px;
+      resize: none;
+    }
+
+    footer {
+      padding: 30px;
+      text-align: center;
+      color: #bdbdbd;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(80px);
+      transition: all 1s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    @media (max-width: 900px) {
+      .hero-text h1 {
+        font-size: 3.5rem;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .hero-text h1 {
+        font-size: 2.7rem;
+      }
+
+      .section-title h2 {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animation">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+  </div>
+
+  <nav>
+    <div class="logo">⚡ FitZone X</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Programs</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <div style="position:absolute; inset:0; background: radial-gradient(circle at center, rgba(255,255,255,0.05), transparent 60%); z-index:-1;"></div>
+    <div class="hero">
+      <div class="hero-text">
+        <div style="display:inline-block; padding:10px 22px; border-radius:50px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); margin-bottom:25px; color:#00ffd5; font-weight:600; animation: pulse 3s infinite;">
+          🔥 #1 Fitness Platform 2026
+        </div>
+        <h1>Transform Your <span class="gradient">Body</span> & Mind</h1>
+
+        <p>
+          Train harder, feel stronger, and unlock your best physique with immersive workouts, AI-powered guidance, nutrition plans, and elite trainers.
+        </p>
+
+        <div class="btn-group">
+          <button class="btn primary">🚀 Start Journey</button>
+          <button class="btn secondary">▶ Watch Intro</button>
+          
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div style="position:absolute; width:650px; height:650px; border-radius:50%; background:radial-gradient(circle, rgba(255,79,216,0.15), transparent 70%); animation: pulse 5s infinite;"></div>
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" alt="fitness">
+
+        <div class="floating-card card1" style="background:linear-gradient(135deg, rgba(255,79,216,0.25), rgba(123,97,255,0.2));">
+          <h3>🔥 2500+</h3>
+          <p>Active Members</p>
+        </div>
+
+        <div class="floating-card card2" style="background:linear-gradient(135deg, rgba(0,255,213,0.25), rgba(123,97,255,0.2));">
+          <h3>💪 50+</h3>
+          <p>Expert Trainers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div style="width:100%">
+      <div class="section-title reveal">
+        <h2>Our Fitness Programs</h2>
+        <p>
+          Discover powerful training experiences designed to build strength,
+          confidence, endurance, and a healthier lifestyle.
+        </p>
+      </div>
+
+      <div class="services-grid" style="margin-top:50px;">
+        <div class="service-card reveal" style="box-shadow:0 15px 40px rgba(255,255,255,0.05);">
+          <div class="icon">🏋️</div>
+          <h3>Strength Training</h3>
+          <p>
+            Build muscle and increase performance with high-intensity strength routines.
+          </p>
+        </div>
+
+        <div class="service-card reveal" style="box-shadow:0 15px 40px rgba(255,255,255,0.05);">
+          <div class="icon">🧘</div>
+          <h3>Yoga & Meditation</h3>
+          <p>
+            Improve flexibility, balance, and mindfulness with calming sessions.
+          </p>
+        </div>
+
+        <div class="service-card reveal" style="box-shadow:0 15px 40px rgba(255,255,255,0.05);">
+          <div class="icon">🥗</div>
+          <h3>Nutrition Plans</h3>
+          <p>
+            Personalized meal strategies crafted for your fitness goals and lifestyle.
+          </p>
+        </div>
+
+        <div class="service-card reveal" style="box-shadow:0 15px 40px rgba(255,255,255,0.05);">
+          <div class="icon">🏃</div>
+          <h3>Cardio Training</h3>
+          <p>
+            Burn calories, improve stamina, and stay energized with cardio workouts.
+          </p>
+        </div>
+      </div>
+
+      <div class="stats" style="margin-top:100px;">
+        <div class="stat-box reveal">
+          <h3>10K+</h3>
+          <p>Calories Burned Daily</p>
+        </div>
+
+        <div class="stat-box reveal">
+          <h3>98%</h3>
+          <p>Success Rate</p>
+        </div>
+
+        <div class="stat-box reveal">
+          <h3>24/7</h3>
+          <p>Fitness Support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div style="width:100%">
+      <div class="section-title reveal">
+        <h2>Membership Plans</h2>
+        <p>
+          Choose the perfect plan and begin your transformation journey today.
+        </p>
+      </div>
+
+      <div class="pricing" style="margin-top:60px;">
+        <div class="price-card reveal">
+          <h3>Basic</h3>
+          <div class="price">$19</div>
+
+          <ul>
+            <li>Gym Access</li>
+            <li>Basic Workouts</li>
+            <li>1 Trainer Session</li>
+          </ul>
+
+          <button class="btn primary">Choose Plan</button>
+        </div>
+
+        <div class="price-card popular reveal">
+          <h3>Premium</h3>
+          <div class="price">$49</div>
+
+          <ul>
+            <li>All Programs</li>
+            <li>Nutrition Plan</li>
+            <li>Unlimited Trainer Access</li>
+          </ul>
+
+          <button class="btn primary">Choose Plan</button>
+        </div>
+
+        <div class="price-card reveal">
+          <h3>Elite</h3>
+          <div class="price">$99</div>
+
+          <ul>
+            <li>VIP Training</li>
+            <li>Private Sessions</li>
+            <li>Custom Diet & Coaching</li>
+          </ul>
+
+          <button class="btn primary">Choose Plan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact" style="width:100%;">
+      <div class="section-title reveal">
+        <h2>Get In Touch</h2>
+        <p>
+          Start your fitness transformation today. Contact us and join the movement.
+        </p>
+      </div>
+
+      <form class="reveal">
+        <input type="text" placeholder="Enter Your Name">
+        <input type="email" placeholder="Enter Your Email">
+        <textarea placeholder="Write Your Message"></textarea>
+
+        <button class="btn primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer style="background:rgba(255,255,255,0.04); backdrop-filter:blur(10px);">
+    © 2026 FitZone Fitness SPA | Designed with Advanced Animations ✨
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    window.addEventListener('scroll', () => {
+      reveals.forEach((element) => {
+        const windowHeight = window.innerHeight;
+        const revealTop = element.getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if (revealTop < windowHeight - revealPoint) {
+          element.classList.add('active');
+        }
+      });
+    });
+
+    const buttons = document.querySelectorAll('.btn');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const x = e.pageX - btn.offsetLeft;
+        const y = e.pageY - btn.offsetTop;
+
+        btn.style.setProperty('--x', x + 'px');
+        btn.style.setProperty('--y', y + 'px');
+      });
+    });
+  </script>
+
+</body>
+</html>
